@@ -1,5 +1,15 @@
 # Patch notes
 
+## v0.3.5 — 8 December 2026
+
+Adds the **Anikoto** streaming source with broad English **DUB** and **SUB** episode coverage, encrypted mirror support, and HLS playback fixes.
+
+- **New Anikoto source (`anikoto.tv`)**: Added **Anikoto** (enabled by default in **Settings → Sources**) supporting both **SUB** and **DUB** streams across MegaPlay and VidTube mirrors with AES-256-CBC stream decryption, WebVTT subtitles, and automatic intro/outro skip timestamps.
+- **Improved season & title matching**: Added MyAnimeList ID (`data-mal`) fallback matching alongside title similarity so multi-season series and alternate titles (such as *Solo Leveling Season 2* and *Komi Can't Communicate Season 2*) resolve accurately.
+- **Disguised HLS segment playback fix**: Added streaming MPEG-TS header sanitization (`NativeHlsSegmentDataSource`) to strip disguised image prefixes before TS sync packets so CDN mirrors with extended header padding play smoothly in the in-app player.
+
+Update in-app through **Settings → App updates**, or install the ARM64 APK (most modern Android phones) or Universal APK (Android 7.0+ devices).
+
 ## v0.3.4 — 28 November 2026
 
 A hotfix resolving in-app playback of downloaded single-`.mp4` episodes across Android storage providers and playback quality settings.
