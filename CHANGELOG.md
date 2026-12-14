@@ -1,5 +1,16 @@
 # Patch notes
 
+## v0.3.6 — 14 December 2026
+
+Adds **KickAssAnime** and direct **MegaPlay** streaming sources with full **SUB** and **DUB** support, fixes **Skip Intro / Skip Outro / Undo** detection and button clipping, and resolves black-screen issues when returning to the app.
+
+- **New KickAssAnime (`kaa.lt`) & MegaPlay (`megaplay.buzz`) sources**: Added two fast, prioritized streaming servers with 1080p HLS playback, WebVTT subtitles, and broad **SUB** and **DUB** coverage (including *Solo Leveling Season 2* and *Overgeared*), plus updated Anikoto `/stream/getSourcesNew` fallback and accurate multi-audio DUB/SUB track selection.
+- **Fixed Skip Intro & Skip Outro reliability**: Clamped provider outro markers to stream duration, expanded AniSkip support to `op`, `mixed-op`, `ed`, and `mixed-ed` with resilient duration matching, inherited skip timestamps from sibling servers when needed, and synced blue timeline markers across both normal and locked scrubbers.
+- **Fixed Skip / Undo button clipping**: Replaced fixed-height pills with safe `WRAP_CONTENT` sizing, display-cutout and navigation-bar inset awareness in fullscreen, top-edge clamping in portrait mode, and instant re-layout when labels switch between **Skip Intro**, **Skip Outro**, **Undo**, and **Next Episode**.
+- **Fixed resume blackouts & QoL**: Switched the inline player surface to `TextureView`, wired `PlayerView` resume/pause lifecycle hooks, added automatic silent stream refresh when returning from background with expired CDN links, added a visible fullscreen recovery overlay with **Retry** and **Exit fullscreen**, and auto-recovered system bars, empty Home shelves, and Watch state on resume.
+
+Update in-app through **Settings → App updates**, or install the ARM64 APK (most modern Android phones) or Universal APK (Android 7.0+ devices).
+
 ## v0.3.5 — 8 December 2026
 
 Adds the **Anikoto** streaming source with broad English **DUB** and **SUB** episode coverage, encrypted mirror support, and HLS playback fixes.
