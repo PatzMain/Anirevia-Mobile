@@ -1,5 +1,15 @@
 # Patch notes
 
+## v0.3.7 — 15 December 2026
+
+Stability hotfix reverting the experimental v0.3.6 resume/surface changes that introduced playback regressions, while keeping the new streaming sources, Skip Intro/Outro timing fixes, and Skip/Undo safe-area layout fixes.
+
+- **Reverted v0.3.6 resume/surface changes**: Restored Media3's default `SurfaceView` rendering, original `PlayerView` lifecycle and seamless episode frame retention, and original Watch/Home resume flows to eliminate v0.3.6 regressions.
+- **Kept Skip / Undo safe-area & anti-clipping fixes**: Retains `WRAP_CONTENT` floating pills, fullscreen display-cutout and navigation-bar safe-area insets, compact portrait top-edge clamping, and instant re-layout across **Skip Intro**, **Skip Outro**, **Undo**, and **Next Episode**.
+- **Kept v0.3.6 sources & Skip Intro/Outro timing**: Retains **KickAssAnime** (`kaa.lt`), direct **MegaPlay** (`megaplay.buzz`), Anikoto `/stream/getSourcesNew` fallback, multi-audio DUB/SUB track selection, and improved provider/AniSkip intro and outro detection.
+
+Update in-app through **Settings → App updates**, or install the ARM64 APK (most modern Android phones) or Universal APK (Android 7.0+ devices).
+
 ## v0.3.6 — 14 December 2026
 
 Adds **KickAssAnime** and direct **MegaPlay** streaming sources with full **SUB** and **DUB** support, fixes **Skip Intro / Skip Outro / Undo** detection and button clipping, and resolves black-screen issues when returning to the app.
